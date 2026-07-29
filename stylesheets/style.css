@@ -118,13 +118,25 @@ pre {
 pre .prompt { color: var(--green-dim); user-select: none; }
 .copy {
   position: absolute; top: 0.5rem; right: 0.5rem;
-  padding: 0.3rem 0.6rem; font: 600 0.72rem var(--mono);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; padding: 0;
   color: var(--muted); background: #1b1b1b; border: 1px solid var(--line);
-  border-radius: 5px; cursor: pointer; opacity: 0; transition: opacity .15s, color .15s, border-color .15s;
+  border-radius: 6px; cursor: pointer; opacity: 0; transition: opacity .15s, color .15s, border-color .15s;
 }
+.copy .i { display: block; }
+.copy .i-check { display: none; }
+.copy.ok .i-copy { display: none; }
+.copy.ok .i-check { display: block; }
 .code:hover .copy, .copy:focus-visible { opacity: 1; }
 .copy:hover { color: var(--green); border-color: var(--green); }
-.copy.ok { color: var(--green); border-color: var(--green); }
+.copy.ok { color: var(--green); border-color: var(--green); opacity: 1; }
+/* touch devices can't hover: keep the control reachable */
+@media (hover: none) { .copy { opacity: 1; } }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 .step-label { color: var(--muted); font-size: 0.85rem; margin: 0 0 0.5rem; }
 .step-label b { color: var(--green); }
 

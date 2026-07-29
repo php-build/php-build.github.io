@@ -66,12 +66,12 @@
         <h2>Two ways in</h2>
         <p class="step-label"><b>1.</b> As a phpenv plugin — the installer wires up phpenv and php-build together:</p>
         <div class="code">
-          <button class="copy" type="button">copy</button>
+          <button class="copy" type="button" aria-label="Copy to clipboard"><svg class="i i-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i i-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
           <pre><code><span class="prompt">$ </span>curl -L https://raw.githubusercontent.com/phpenv/phpenv-installer/master/bin/phpenv-installer | bash</code></pre>
         </div>
         <p class="step-label"><b>2.</b> Standalone — clone and install to a prefix you control:</p>
         <div class="code">
-          <button class="copy" type="button">copy</button>
+          <button class="copy" type="button" aria-label="Copy to clipboard"><svg class="i i-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i i-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
           <pre><code><span class="prompt">$ </span>git clone https://github.com/php-build/php-build.git
 <span class="prompt">$ </span>cd php-build
 <span class="prompt">$ </span>PREFIX=$HOME/local ./install.sh</code></pre>
@@ -82,14 +82,14 @@
         <p class="eyebrow">Usage</p>
         <h2>Build a version</h2>
         <div class="code">
-          <button class="copy" type="button">copy</button>
+          <button class="copy" type="button" aria-label="Copy to clipboard"><svg class="i i-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i i-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
           <pre><code>php-build --help
 php-build --definitions
 php-build [-i &lt;environment_or_inifile&gt;] &lt;definition&gt; &lt;prefix&gt;</code></pre>
         </div>
         <p class="step-label">Build 8.3.0 in development configuration into a chosen prefix:</p>
         <div class="code">
-          <button class="copy" type="button">copy</button>
+          <button class="copy" type="button" aria-label="Copy to clipboard"><svg class="i i-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i i-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
           <pre><code><span class="prompt">$ </span>php-build -i development 8.3.0 ~/local/php/8.3.0</code></pre>
         </div>
       </section>
@@ -101,7 +101,7 @@ php-build [-i &lt;environment_or_inifile&gt;] &lt;definition&gt; &lt;prefix&gt;<
           <div class="card">
             <h3>Debian / Ubuntu</h3>
             <div class="code" style="margin-top:0.8rem">
-              <button class="copy" type="button">copy</button>
+              <button class="copy" type="button" aria-label="Copy to clipboard"><svg class="i i-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i i-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
               <pre><code><span class="prompt">$ </span>sudo apt-get install -y \
     autoconf bison re2c pkg-config \
     libxml2-dev libssl-dev libcurl4-openssl-dev \
@@ -111,7 +111,7 @@ php-build [-i &lt;environment_or_inifile&gt;] &lt;definition&gt; &lt;prefix&gt;<
           <div class="card">
             <h3>macOS (Homebrew)</h3>
             <div class="code" style="margin-top:0.8rem">
-              <button class="copy" type="button">copy</button>
+              <button class="copy" type="button" aria-label="Copy to clipboard"><svg class="i i-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i i-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
               <pre><code><span class="prompt">$ </span>brew install pkg-config autoconf \
     openssl icu4c re2c bison libzip</code></pre>
             </div>
@@ -166,6 +166,8 @@ THE SOFTWARE.</pre>
         <span><a href="https://github.com/php-build/php-build">github.com/php-build/php-build</a></span>
       </footer>
     </div>
+
+    <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
 
     <script src="javascripts/main.js"></script>
   </body>
