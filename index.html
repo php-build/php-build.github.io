@@ -1,140 +1,174 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <meta charset='utf-8'>
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
-
-    <link rel="stylesheet" type="text/css" href="stylesheets/stylesheet.css" media="screen" />
-    <link rel="stylesheet" type="text/css" href="stylesheets/pygment_trac.css" media="screen" />
-    <link rel="stylesheet" type="text/css" href="stylesheets/print.css" media="print" />
-
-    <title>php-build, by php-build Team</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>php-build — build any version of PHP from source</title>
+    <meta name="description" content="php-build compiles PHP from source and installs versions in parallel, standalone or as a phpenv plugin. Fully automatic.">
+    <meta property="og:title" content="php-build">
+    <meta property="og:description" content="Build any version of PHP from source and run them side by side. Fully automatic.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="stylesheets/style.css">
   </head>
 
   <body>
-
-    <header>
-      <div class="container">
-        <h1>php-build</h1>
-        <h2>Builds PHP so that multiple versions can be used in parallel.</h2>
-
-        <section id="downloads">
-          <a href="https://github.com/php-build/php-build/zipball/master" class="btn">Download as .zip</a>
-          <a href="https://github.com/php-build/php-build/tarball/master" class="btn">Download as .tar.gz</a>
-          <a href="https://github.com/php-build/php-build" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
-        </section>
-      </div>
-    </header>
-
     <div class="container">
-      <section id="main_content">
-        <h1>
-<a name="php-build" class="anchor" href="#php-build"><span class="octicon octicon-link"></span></a>php-build</h1>
+      <nav>
+        <span class="brand">php-build</span>
+        <div class="nav-links">
+          <a href="#install">Install</a>
+          <a href="#usage">Usage</a>
+          <a href="#deps">Dependencies</a>
+          <a href="#license">License</a>
+          <a href="https://github.com/php-build/php-build">GitHub</a>
+        </div>
+      </nav>
 
-<p>php-build builds multiple PHP versions from source, and this <em>fully automatic</em>.</p>
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">PHP from source</p>
+          <h1>Every version of <b>PHP</b>, built and run side by side.</h1>
+          <p>php-build compiles PHP from source and installs versions in parallel, standalone or as a phpenv plugin. Fully automatic.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#install">Get started</a>
+            <a class="btn" href="https://github.com/php-build/php-build">View on GitHub</a>
+          </div>
+        </div>
 
-<h2>
-<a name="who-uses-this" class="anchor" href="#who-uses-this"><span class="octicon octicon-link"></span></a>Who uses this?</h2>
+        <div class="term" aria-hidden="true">
+          <div class="term-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot g"></span>
+            <span class="term-title">bash — php-build</span>
+          </div>
+          <div class="term-body">
+            <div><span class="p">$ </span><span class="c">phpenv install 8.3.0</span></div>
+            <div class="o">Downloading php-8.3.0.tar.bz2...</div>
+            <div class="o">Building php-8.3.0 (this may take a while)...</div>
+            <div class="o" style="color:var(--green)">Installed 8.3.0 to ~/.phpenv/versions/8.3.0</div>
+            <div><span class="p">$ </span><span class="c">phpenv global 8.3.0</span></div>
+            <div><span class="p">$ </span><span class="c">php -v</span></div>
+            <div class="o">PHP 8.3.0 (cli)<span class="cursor"></span></div>
+          </div>
+        </div>
+      </header>
 
-<ul>
-<li><a href="http://travis-ci.org">Travis CI</a></li>
-<li><em>Maybe you?</em></li>
-</ul><h2>
-<a name="install" class="anchor" href="#install"><span class="octicon octicon-link"></span></a>Install</h2>
+      <section>
+        <div class="cards">
+          <div class="card"><h3>Parallel versions</h3><p>Install 5.6 through 8.x at once and pin a version per project. No system-wide clobbering.</p></div>
+          <div class="card"><h3>From source</h3><p>Compiles each release from source with your own configure options and build environment.</p></div>
+          <div class="card"><h3>phpenv native</h3><p>Drops in as a phpenv plugin so <code>phpenv install</code> just works, or run it fully standalone.</p></div>
+          <div class="card"><h3>Definition driven</h3><p>Version recipes live as definitions. List, extend, or add your own build targets.</p></div>
+        </div>
+      </section>
 
-<pre><code>% git clone git://github.com/php-build/php-build
-% cd php-build
-% sudo ./install.sh
-</code></pre>
+      <section id="install">
+        <p class="eyebrow">Install</p>
+        <h2>Two ways in</h2>
+        <p class="step-label"><b>1.</b> As a phpenv plugin — the installer wires up phpenv and php-build together:</p>
+        <div class="code">
+          <button class="copy" type="button" aria-label="Copy to clipboard"><svg class="i i-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i i-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <pre><code><span class="prompt">$ </span>curl -L https://raw.githubusercontent.com/phpenv/phpenv-installer/master/bin/phpenv-installer | bash</code></pre>
+        </div>
+        <p class="step-label"><b>2.</b> Standalone — clone and install to a prefix you control:</p>
+        <div class="code">
+          <button class="copy" type="button" aria-label="Copy to clipboard"><svg class="i i-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i i-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <pre><code><span class="prompt">$ </span>git clone https://github.com/php-build/php-build.git
+<span class="prompt">$ </span>cd php-build
+<span class="prompt">$ </span>PREFIX=$HOME/local ./install.sh</code></pre>
+        </div>
+      </section>
 
-<h2>
-<a name="usage" class="anchor" href="#usage"><span class="octicon octicon-link"></span></a>Usage</h2>
-
-<h3>
-<a name="synopsis" class="anchor" href="#synopsis"><span class="octicon octicon-link"></span></a>Synopsis</h3>
-
-<pre><code>php-build --help
+      <section id="usage">
+        <p class="eyebrow">Usage</p>
+        <h2>Build a version</h2>
+        <div class="code">
+          <button class="copy" type="button" aria-label="Copy to clipboard"><svg class="i i-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i i-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <pre><code>php-build --help
 php-build --definitions
-php-build [-i &lt;environment_or_inifile&gt;] &lt;definition&gt; &lt;prefix&gt;
-</code></pre>
+php-build [-i &lt;environment_or_inifile&gt;] &lt;definition&gt; &lt;prefix&gt;</code></pre>
+        </div>
+        <p class="step-label">Build 8.3.0 in development configuration into a chosen prefix:</p>
+        <div class="code">
+          <button class="copy" type="button" aria-label="Copy to clipboard"><svg class="i i-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i i-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <pre><code><span class="prompt">$ </span>php-build -i development 8.3.0 ~/local/php/8.3.0</code></pre>
+        </div>
+      </section>
 
-<p>Before you can build PHP you will need all necessary build dependencies. </p>
+      <section id="deps">
+        <p class="eyebrow">Before your first build</p>
+        <h2>Build dependencies</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Debian / Ubuntu</h3>
+            <div class="code" style="margin-top:0.8rem">
+              <button class="copy" type="button" aria-label="Copy to clipboard"><svg class="i i-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i i-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+              <pre><code><span class="prompt">$ </span>sudo apt-get install -y \
+    autoconf bison re2c pkg-config \
+    libxml2-dev libssl-dev libcurl4-openssl-dev \
+    libreadline-dev libzip-dev libsqlite3-dev</code></pre>
+            </div>
+          </div>
+          <div class="card">
+            <h3>macOS (Homebrew)</h3>
+            <div class="code" style="margin-top:0.8rem">
+              <button class="copy" type="button" aria-label="Copy to clipboard"><svg class="i i-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i i-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+              <pre><code><span class="prompt">$ </span>brew install pkg-config autoconf \
+    openssl icu4c re2c bison libzip</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<p>If you use <b>Ubuntu</b>:</p>
-<pre><code>% sudo apt-get install libmcrypt-dev libreadline-dev
-</code></pre>
-<pre><code>% sudo apt-get build-dep php5-cli
-</code></pre>
+      <section>
+        <p class="eyebrow">Maintainers</p>
+        <h2>Core team</h2>
+        <div class="team">
+          <a href="https://github.com/CHH">Christoph Hochstrasser</a>
+          <a href="https://github.com/Madumlao">Mark David Dumlao</a>
+          <a href="https://github.com/Debo">Marco De&nbsp;Bortoli</a>
+          <a href="https://github.com/mzch">Koichi Matsumoto</a>
+          <a href="https://github.com/GrahamCampbell">Graham Campbell</a>
+        </div>
+      </section>
 
-<p>If you use <b>macOS</b>:</p>
-<ol>
-  <li><p>Install <a href="https://brew.sh/">Homebrew</a></p></li>
-  <li>
-    <p>Install Hombrew packages:</p>
-    <pre><code>% brew install pkg-config autoconf openssl icu4c re2c bison libzip mcrypt</code></pre>
-  </li>
-  <li>
-    <p>Specify the Homebrew library places in configure options:</p>
-    <pre><code>env "PATH=/usr/local/opt/bison/bin:$PATH" "PHP_BUILD_CONFIGURE_OPTS=--with-openssl=$(brew --prefix openssl) --with-libzip" phpenv install 7.0.30</code></pre>
-  </li>
-</ol>
+      <section id="license">
+        <p class="eyebrow">Legal</p>
+        <h2>License</h2>
+        <p>php-build is released under the MIT License. Copyright © 2011–2015 Christoph Hochstrasser.</p>
+        <details class="license">
+          <summary>Read the full license</summary>
+          <pre>The MIT License (MIT)
 
+Copyright (c) 2011-2015 Christoph Hochstrasser
 
-<p>Then run this to install PHP 5.5.9 in development configuration:</p>
-
-<pre><code>% php-build -i development 5.5.9 ~/local/php/5.5.9
-</code></pre>
-
-<p>To get a list of all supported PHP versions pass the <code>--definitions</code> flag:</p>
-
-<pre><code>% php-build --definitions
-</code></pre>
-
-<h2>
-<a name="meet-the-core-team" class="anchor" href="#meet-the-core-team"><span class="octicon octicon-link"></span></a>Meet the core team</h2>
-
-<ul>
-<li><a href="https://github.com/GrahamCampbell">Graham Campbell</a></li>
-<li><a href="https://github.com/loicfrering">Loïc Frering</a></li>
-<li><a href="https://github.com/rogeriopradoj">Rogerio Prado de Jesus</a></li>
-<li><a href="https://github.com/CHH">Christoph Hochstrasser</a></li>
-</ul><h2>
-<a name="license" class="anchor" href="#license"><span class="octicon octicon-link"></span></a>License</h2>
-
-<p>The MIT License</p>
-
-<p>Copyright (c) 2011-2015 Christoph Hochstrasser</p>
-
-<p>Permission is hereby granted, free of charge, to any person obtaining a copy
+Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:</p>
+furnished to do so, subject to the following conditions:
 
-<p>The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.</p>
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
 
-<p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.</p>
+THE SOFTWARE.</pre>
+        </details>
       </section>
+
+      <footer>
+        <span>./ php-build — <a href="#license">MIT License</a>, © 2011–2015 Christoph Hochstrasser</span>
+        <span><a href="https://github.com/php-build/php-build">github.com/php-build/php-build</a></span>
+      </footer>
     </div>
 
-              <script type="text/javascript">
-            var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-            document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
-          </script>
-          <script type="text/javascript">
-            try {
-              var pageTracker = _gat._getTracker("UA-6881967-3");
-            pageTracker._trackPageview();
-            } catch(err) {}
-          </script>
+    <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
 
+    <script src="javascripts/main.js"></script>
   </body>
 </html>
